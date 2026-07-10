@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: amrutam-postgres
+spec:
+  serviceName: amrutam-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: amrutam-postgres
+  template:
+    metadata:
+      labels:
+        app: amrutam-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: amrutam
+            - name: POSTGRES_USER
+              value: amrutam
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: amrutam-backend-secrets
+                  key: POSTGRES_PASSWORD

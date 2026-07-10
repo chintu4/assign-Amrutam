@@ -1,0 +1,10 @@
+erDiagram
+  users ||--o| profiles : has
+  users ||--o| doctors : is
+  doctors ||--o{ availability_slots : owns
+  users ||--o{ consultations : books
+  doctors ||--o{ consultations : performs
+  consultations ||--o{ prescriptions : includes
+  consultations ||--o| payments : settles
+  users ||--o{ audit_logs : generates
+  users ||--o{ idempotency_records : submits

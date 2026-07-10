@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: amrutam-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: amrutam-backend
+  template:
+    metadata:
+      labels:
+        app: amrutam-backend
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/chintu4/amrutam-backend:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: amrutam-backend-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: amrutam-backend-secrets
+                  key: DATABASE_URL
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: amrutam-backend-secrets
+                  key: JWT_SECRET
+            - name: FERNET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: amrutam-backend-secrets
+                  key: FERNET_KEY
+          readinessProbe:
+            httpGet:
+              path: /api/v1/readyz
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /api/v1/healthz
+              port: 8000

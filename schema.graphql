@@ -1,0 +1,58 @@
+type User {
+  id: ID!
+  email: String!
+  role: String!
+  isActive: Boolean!
+}
+
+type Doctor {
+  id: ID!
+  userId: ID!
+  specialty: String!
+  licenseNumber: String!
+  biography: String
+  city: String!
+  languages: String
+  consultationFee: Int!
+  rating: Float!
+  isVerified: Boolean!
+}
+
+type AvailabilitySlot {
+  id: ID!
+  doctorId: ID!
+  startTime: String!
+  endTime: String!
+  status: String!
+}
+
+type Consultation {
+  id: ID!
+  patientId: ID!
+  doctorId: ID!
+  slotId: ID!
+  status: String!
+  reason: String!
+  notes: String
+  diagnosis: String
+}
+
+type AnalyticsSummary {
+  activeDoctors: Int!
+  bookingsToday: Int!
+  consultationsToday: Int!
+  completedConsultations: Int!
+  capturedPaymentsTotal: Int!
+}
+
+type Query {
+  me: User
+  doctorSearch(specialty: String, city: String): [Doctor!]!
+  analytics: AnalyticsSummary!
+}
+
+type Mutation {
+  register(email: String!, password: String!, role: String!): User!
+  login(email: String!, password: String!): String!
+  createBooking(slotId: ID!, reason: String!, idempotencyKey: String!): Consultation!
+}

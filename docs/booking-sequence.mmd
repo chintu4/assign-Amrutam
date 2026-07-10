@@ -1,0 +1,14 @@
+sequenceDiagram
+  autonumber
+  participant P as Patient
+  participant API as FastAPI
+  participant DB as PostgreSQL
+
+  P->>API: POST /bookings
+  API->>DB: SELECT slot FOR UPDATE
+  DB-->>API: available slot
+  API->>DB: INSERT consultation
+  API->>DB: UPDATE slot status
+  API->>DB: INSERT idempotency record
+  API->>DB: INSERT audit log
+  API-->>P: 201 Created

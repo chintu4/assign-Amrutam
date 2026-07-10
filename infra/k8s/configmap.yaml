@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: amrutam-backend-config
+data:
+  AUTO_CREATE_SCHEMA: "false"
+  OTEL_ENABLED: "true"
